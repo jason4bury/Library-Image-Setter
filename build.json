@@ -1,0 +1,21 @@
+{
+  "AppName": "Library Image Setter",
+  "EntryScript": "src\\Library-Image-Setter.ps1",
+  "Icon": "assets\\Library-Image-Setter.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for setting library pictures on Jellyfin, Emby and Plex",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Library-Image-Setter.ps1": "src\\Library-Image-Setter.ps1",
+      "New-LibraryImageSetterShortcut.ps1": "src\\New-LibraryImageSetterShortcut.ps1",
+      "Library Image Setter.cmd": "release\\Library Image Setter.cmd",
+      "assets\\Library-Image-Setter.ico": "assets\\Library-Image-Setter.ico",
+      "assets\\Library-Image-Setter.png": "assets\\Library-Image-Setter.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-LibraryImageSetterShortcut.ps1"
+  }
+}
