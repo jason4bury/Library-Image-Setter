@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Library Image Setter v<version>".
 $script:AppName     = 'Library Image Setter'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for setting library pictures on Jellyfin, Emby and Plex'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Library-Image-Setter'
@@ -941,11 +941,12 @@ Library Image Setter puts your own pictures on the libraries in Jellyfin and Emb
 GETTING STARTED
 1. Press Settings.
 2. Logos folder: the folder where your library pictures are (JPG, PNG or WebP; pictures in its subfolders are used too). Browse... picks it.
-3. For each server you have, type its address (such as http://localhost:8096 for Jellyfin or Emby, http://localhost:32400 for Plex) and its key, then press Test.
+3. For each server you have, type its address (such as http://localhost:8096 for Jellyfin or Emby, http://localhost:32400 for Plex) and its key, then press Test connection, which tries them and says whether they work.
    Jellyfin: Dashboard, API Keys, + (any name).
    Emby: Settings, Advanced, API Keys, New API Key.
    Plex: your X-Plex-Token (Plex's support article "Finding an authentication token" shows where to find it).
 4. Press Save. Settings stays open; Close when you're done.
+If a server isn't set up yet, its tab says so: Open Settings there opens Settings.
 Keys are encrypted for your Windows account and kept in %APPDATA%\Library Image Setter\settings.json.
 
 THE TABS
@@ -965,7 +966,7 @@ Remove picture takes the library's picture away, so the server goes back to its 
 The server may take a few seconds to show the new picture in its apps; refresh the page or restart the app if it still shows the old one.
 
 PUTTING THE OLD PICTURE BACK
-Before a picture is replaced or removed, the old one is saved in %APPDATA%\Library Image Setter\Backups\<server>\ as <library> <date and time>.jpg (or .png). Put old picture back puts the newest saved one back on the library. The saved files are kept, so you can do it again.
+Before a picture is replaced or removed, the old one is saved in %APPDATA%\Library Image Setter\Backups\<server>\ as <library> <date and time>.jpg (or .png). Put old picture back puts the newest saved one back on the library. The saved files are kept, so you can do it again. Open Backups folder shows them in File Explorer.
 
 PLEX
 Plex shows the same picture for every library of one kind (all film libraries look alike) and has no way for apps to change it, so the Plex tab only lists your libraries and the pictures Plex shows. Nothing on Plex is changed.
@@ -974,7 +975,7 @@ EMBY
 Emby uses the same way of setting pictures as Jellyfin. This version was tested against Jellyfin's way of doing it; if something doesn't work on your Emby, please say so on GitHub.
 
 SETTINGS
-Settings has the logos folder, the address and key of each server (each with a Test button) and the look: Light, Dark or Follow Windows (used from the next start). The window remembers its size and place, and which tab you were on.
+Settings has the logos folder, the address and key of each server (each with a Test connection button) and the look: Light, Dark or Follow Windows (used from the next start). The window remembers its size and place, and which tab you were on.
 
 KEYS
 F1 Help. F5 Refresh.

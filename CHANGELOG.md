@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.02] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Test connection, Open Settings (on a tab whose server is not set up yet) and Open Backups folder.
+
 ## [1.01] - 2026-12-13
 
 ### Changed
