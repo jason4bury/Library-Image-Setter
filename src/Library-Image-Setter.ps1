@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Library Image Setter v<version>".
 $script:AppName     = 'Library Image Setter'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for setting library pictures on Jellyfin, Emby and Plex'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Library-Image-Setter'
@@ -259,13 +259,13 @@ function ConvertTo-Image {
         if ($Width -gt 0) { $img.DecodePixelWidth = $Width }
         $img.EndInit(); $img.Freeze()
         return $img
-    } catch { return $null }
+    } catch { return $null }   # not a picture: the caller shows none
 }
 
 function Get-ImageFromFile {
     param([string]$Path, [int]$Width = 0)
     if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { return $null }
-    try { return (ConvertTo-Image ([IO.File]::ReadAllBytes($Path)) $Width) } catch { return $null }
+    try { return (ConvertTo-Image ([IO.File]::ReadAllBytes($Path)) $Width) } catch { return $null }   # unreadable file: shown with no picture
 }
 
 function Get-AssetImage([string]$Name) {
@@ -334,7 +334,7 @@ function Test-DarkLook {
         'Light' { return $false }
         default {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no Windows look setting saved: use the light look
         }
     }
 }
